@@ -1,0 +1,3 @@
+"use client";
+import { useEffect, useState } from "react";
+export function CookieNotice() { const [visible, setVisible] = useState(false); useEffect(() => { setVisible(!localStorage.getItem("dejo-cookie-choice")); }, []); if (!visible) return null; return <aside className="cookie-notice"><div><strong>Your privacy matters</strong><p>We use essential cookies to make this site work. Analytics cookies help us improve your experience.</p></div><div className="cookie-actions"><button onClick={() => { localStorage.setItem("dejo-cookie-choice", "essential"); setVisible(false); }}>Essential only</button><button className="button button-dark" onClick={() => { localStorage.setItem("dejo-cookie-choice", "accepted"); setVisible(false); }}>Okay, got it</button></div></aside>; }

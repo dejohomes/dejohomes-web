@@ -1,0 +1,2 @@
+@import "tailwindcss";
+html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif}body:has(.studio-shell)>.site-header,body:has(.studio-shell)>.site-footer,body:has(.studio-shell)>.whatsapp-float,body:has(.studio-shell)>.cookie-notice{display:none}body:has(.studio-shell){background:white}body:has(.studio-shell) main{margin:0;padding:0}
