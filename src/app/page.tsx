@@ -50,7 +50,6 @@ export default async function Home() {
     </section>
 
     <section className="home-intro wrap">
-      <div className="home-intro-mark">D<span>.</span></div>
       <p>Buying property is a big decision.<br/><strong>We make the next step feel clear.</strong></p>
       <span>Thoughtful guidance, honest details<br/>and a team that knows Abuja.</span>
     </section>
