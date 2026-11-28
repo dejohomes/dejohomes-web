@@ -37,7 +37,6 @@ export default async function Home() {
         </div>
         <div className="home-hero-visual">
           <img src="/properties/downtown-golf-resort-450sqm.png" alt="Downtown Golf Resort 450 sqm 4 Bedroom Bungalow with BQ render" fetchPriority="high" />
-          <span className="home-hero-number">01 / ABUJA, NIGERIA</span>
           <span className="home-hero-caption">Places to live. Room to grow.</span>
         </div>
       </div>
