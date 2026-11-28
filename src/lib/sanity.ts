@@ -56,10 +56,11 @@ export async function getProperties(): Promise<Property[]> {
     return rows.map(row => {
       const slug = row.slug?.current || "";
       const description = row.description || "";
-      const listingDescription = slug === "dejo-peninsula-350sqm"
+      const hideFlyerPrice = slug === "dejo-peninsula-350sqm" || slug === "downtown-golf-resort-450sqm";
+      const listingDescription = hideFlyerPrice
         ? description.replace(/\s*Flyer price:[^.]*\.?/gi, "")
         : description;
-      return { slug, title: row.title, estate: row.estate, district: row.district, address: row.address, ...(slug === "dejo-peninsula-350sqm" ? {} : { price: row.price }), previousPrice: row.previousPrice, size: row.size, propertyType: row.propertyType, titleType: row.titleType || "Title details to be confirmed", status: (row.status === "few" || row.status === "sold" ? row.status : "available") as Property["status"], featured: Boolean(row.featured), description: listingDescription, image: optimizedImage(row.imageUrl,1600) || demoProperties[0].image, images: (row.imageUrls || []).map(url=>optimizedImage(url,1400)||url), amenities: row.amenities || [], paymentPlan: row.paymentPlan || "Contact Dejohomes for current payment options.", seoTitle: row.seoTitle, seoDescription: row.seoDescription };
+      return { slug, title: row.title, estate: row.estate, district: row.district, address: row.address, ...(hideFlyerPrice ? {} : { price: row.price }), previousPrice: hideFlyerPrice ? undefined : row.previousPrice, size: row.size, propertyType: row.propertyType, titleType: row.titleType || "Title details to be confirmed", status: (row.status === "few" || row.status === "sold" ? row.status : "available") as Property["status"], featured: Boolean(row.featured), description: listingDescription, image: optimizedImage(row.imageUrl,1600) || demoProperties[0].image, images: (row.imageUrls || []).map(url=>optimizedImage(url,1400)||url), amenities: row.amenities || [], paymentPlan: row.paymentPlan || "Contact Dejohomes for current payment options.", seoTitle: row.seoTitle, seoDescription: row.seoDescription };
     });
   } catch (error) { console.error("Sanity listings could not be loaded", error); return demoProperties; }
 }
