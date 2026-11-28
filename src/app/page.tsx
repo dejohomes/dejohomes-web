@@ -24,8 +24,7 @@ export default async function Home() {
 
   return <>
     <section className="home-hero">
-      <div className="home-hero-image" aria-hidden="true" />
-      <div className="wrap home-hero-content">
+      <div className="wrap home-hero-grid">
         <div className="home-hero-copy">
           <span className="home-eyebrow"><span /> Real estate · Investment · Architecture</span>
           <h1>Find a place<br/>to <em>feel at home.</em></h1>
@@ -35,14 +34,18 @@ export default async function Home() {
             <a className="home-quiet-link" href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noreferrer">Talk with our team <Icon name="arrow" size={15}/></a>
           </div>
         </div>
-        <div className="home-hero-caption"><span>01 / ABUJA, NIGERIA</span><span>Places to live. Room to grow.</span></div>
+        <div className="home-hero-visual">
+          <img src="/properties/downtown-golf-resort-450sqm.png" alt="Downtown Golf Resort 450 sqm 4 Bedroom Bungalow with BQ render" fetchPriority="high" />
+          <span className="home-hero-number">01 / ABUJA, NIGERIA</span>
+          <span className="home-hero-caption">Places to live. Room to grow.</span>
+        </div>
       </div>
-      <div className="home-hero-stats">
-        <div><span>Curated opportunities</span><strong>{inventory.length.toString().padStart(2, "0")}</strong></div>
-        <div><span>Abuja locations</span><strong>{estates.length.toString().padStart(2, "0")}</strong></div>
-        <div><span>Property options from</span><strong>{startingPrice ? naira(startingPrice) : "Ask our team"}</strong></div>
-        <Link href="/properties" aria-label="Browse all Dejohomes properties"><Icon name="arrow" size={19}/></Link>
-      </div>
+      <div className="wrap"><div className="home-hero-stats">
+          <div><span>Curated opportunities</span><strong>{inventory.length.toString().padStart(2, "0")}</strong></div>
+          <div><span>Abuja locations</span><strong>{estates.length.toString().padStart(2, "0")}</strong></div>
+          <div><span>Property options from</span><strong>{startingPrice ? naira(startingPrice) : "Ask our team"}</strong></div>
+          <Link href="/properties" aria-label="Browse all Dejohomes properties"><Icon name="arrow" size={19}/></Link>
+        </div></div>
     </section>
 
     <section className="home-intro wrap">

@@ -11,7 +11,7 @@ type SanityListing = { title: string; slug?: { current?: string }; estate: strin
 function optimizedImage(url: string | undefined, width = 1400) { if (!url || !url.includes("cdn.sanity.io")) return url; return `${url}?auto=format&fit=max&w=${width}&q=82`; }
 export async function getSiteSettings(): Promise<SiteSettings> {
   if (!sanity) return defaultSettings;
-  try { const row = await sanity.fetch<Partial<SiteSettings> | null>(`*[_type == "siteSettings"][0]{companyName, heroTitle, heroText, aboutText, phone, whatsapp, email, address, registration, instagram, facebook, seoTitle, seoDescription}`, {}, { next: { revalidate: 60, tags: ["site-settings"] } }); return { ...defaultSettings, ...row }; }
+  try { const row = await sanity.fetch<Partial<SiteSettings> | null>(`*[_type == "siteSettings"][0]{companyName, heroTitle, heroText, aboutText, phone, whatsapp, email, address, registration, instagram, facebook, seoTitle, seoDescription}`, {}, { next: { revalidate: 60, tags: ["site-settings"] } }); return { ...defaultSettings, ...row, email: row?.email === "hello@dejohomes.com" ? defaultSettings.email : (row?.email || defaultSettings.email) }; }
   catch (error) { console.error("Sanity site settings could not be loaded", error); return defaultSettings; }
 }
 export type Testimonial = { name: string; quote: string; location?: string };

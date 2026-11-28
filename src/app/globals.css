@@ -95,3 +95,95 @@
 @media(max-width:680px){.home-hero,.home-hero-content{min-height:690px}.home-hero-image{background-image:linear-gradient(90deg,rgba(12,11,9,.82),rgba(12,11,9,.45)),url('https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1100&q=82');background-position:58% center}.home-hero-content{align-items:flex-start}.home-hero-copy{padding:94px 0 150px}.home-eyebrow{font-size:8px;letter-spacing:.14em}.home-hero h1{font-size:clamp(53px,14vw,76px);margin:22px 0}.home-hero-copy>p{max-width:340px;font-size:13px}.home-hero-actions{align-items:flex-start;flex-direction:column;gap:17px;margin-top:25px}.home-hero-caption{left:0;right:auto;bottom:132px;gap:12px;font-size:8px}.home-hero-caption span+span{padding-left:12px}.home-hero-stats{left:20px;right:20px;bottom:0;display:grid;grid-template-columns:1fr 1fr}.home-hero-stats>div{min-width:0;padding:12px 13px;border-bottom:1px solid #e4ded2}.home-hero-stats>div:nth-child(2){border-right:0}.home-hero-stats>div:nth-child(3){grid-column:1;grid-row:2;border-bottom:0}.home-hero-stats>div strong{font-size:17px}.home-hero-stats>a{grid-column:2;grid-row:2;width:100%;height:100%;min-height:65px}.home-intro{min-height:145px;display:grid;grid-template-columns:40px 1fr;gap:8px 16px;padding-block:22px}.home-intro-mark{grid-row:span 2;font-size:47px}.home-intro>p{font-size:17px}.home-intro>span{text-align:left;font-size:10px}.home-listings{padding-top:67px;padding-bottom:70px}.home-section-head{align-items:flex-start;flex-direction:column;gap:18px;margin-bottom:25px}.home-section-head h2{font-size:42px}.home-outline-link{padding:11px 13px}.home-estates-section{padding:68px 0 72px}.home-index{padding:0}.home-estate-grid{grid-template-columns:1fr;gap:14px}.home-estate-photo{height:230px}.home-estate-info h3{font-size:22px}.home-approach{padding:70px 0}.home-approach-grid{grid-template-columns:1fr;gap:30px}.home-approach-image{height:350px}.home-approach-copy h2{font-size:42px}.home-final-cta{padding:56px 0}.home-final-inner{align-items:flex-start;flex-direction:column}.home-final-inner .button{width:100%}}
 @media(prefers-reduced-motion:reduce){.home-hero-image{animation:none}.home-estate-card{transition:none}}
 @media(max-width:680px){.home-hero,.home-hero-content{min-height:820px}.home-hero-image{inset:0 0 auto;height:315px;background-image:linear-gradient(180deg,rgba(12,11,9,.08) 45%,#111 100%),url('/properties/downtown-golf-resort-450sqm.png');background-position:center 64%;animation:none}.home-hero-copy{padding:335px 0 170px}.home-hero-caption{display:none}}
+
+/* Approved editorial visual system: warm paper, charcoal and restrained gold. */
+:root{--ink:#1d2925;--muted:#727873;--paper:#f6f5f0;--white:#fff;--green:#a58a3a;--green-dark:#846d2d;--gold:#a58a3a;--gold-light:#d7c17e;--line:#e3e1d8}
+body{background:var(--paper);color:var(--ink)}
+.site-header{background:#fbfaf7;border-bottom-color:#e9e7df;box-shadow:0 5px 20px #17231d05}
+.main-nav{color:#36413b;gap:clamp(16px,2.4vw,33px)}
+.main-nav a,.footer-column a{transition:color .22s ease}
+.button{transition:transform .24s ease,background-color .24s ease,color .24s ease,box-shadow .24s ease}
+.button-dark{background:var(--ink);color:#fff}
+.button-dark:hover{background:#34413b;color:#fff;box-shadow:0 8px 20px #17231d20}
+.home-hero{min-height:0;display:block;background:var(--paper);color:var(--ink);padding:34px 0 0;overflow:hidden}
+.home-hero-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(28px,4vw,58px);align-items:center;min-height:500px}
+.home-hero-copy{max-width:590px;padding:30px 0 38px;animation:rise-in .7s cubic-bezier(.2,.7,.2,1) both}
+.home-eyebrow{color:var(--green-dark);font-size:10px;letter-spacing:.18em}
+.home-eyebrow span{background:var(--gold)}
+.home-hero h1{font:400 clamp(50px,5.7vw,78px)/.99 var(--serif);letter-spacing:-.055em;color:var(--ink);margin:25px 0 19px}
+.home-hero h1 em{color:var(--green-dark)}
+.home-hero-copy>p{max-width:440px;color:#616965;font-size:15px;line-height:1.75}
+.home-hero-actions{gap:22px;margin-top:26px}
+.home-gold-button{background:var(--gold);color:#fff;min-height:48px}
+.home-gold-button:hover{background:var(--green-dark);color:#fff}
+.home-quiet-link{color:var(--ink-soft);font-size:12px}
+.home-quiet-link:hover,.home-text-link:hover{color:var(--green-dark)}
+.home-hero-visual{position:relative;min-width:0;aspect-ratio:1.38;background:#dce9ed;overflow:hidden;animation:rise-in .82s cubic-bezier(.2,.7,.2,1) .08s both}
+.home-hero-visual::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(0deg,#101c1980,transparent);pointer-events:none}
+.home-hero-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.home-hero-visual:hover img{transform:scale(1.025)}
+.home-hero-number{position:absolute;z-index:1;right:18px;top:18px;background:#faf9f3eb;color:var(--ink);font-size:9px;letter-spacing:.13em;padding:9px 11px}
+.home-hero-caption{position:absolute;z-index:1;left:22px;bottom:18px;color:#fff;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.home-hero-stats{position:relative;right:auto;bottom:auto;display:grid;grid-template-columns:1fr 1fr 1.35fr 62px;width:100%;margin:0 auto;background:var(--ink);color:#fff;box-shadow:none}
+.home-hero-stats>div{min-width:0;padding:18px 22px;border-right:1px solid #ffffff36}
+.home-hero-stats>div span{color:#c9cec8;font-size:9px}
+.home-hero-stats>div strong{font:23px/1.15 var(--serif);white-space:nowrap}
+.home-hero-stats>a{height:100%;min-height:70px;width:auto;display:grid;place-items:center;background:var(--gold);color:white;transition:background .24s ease,transform .24s ease}
+.home-hero-stats>a:hover{background:var(--green-dark)}
+.home-intro{border-color:var(--line)}
+.home-intro-mark{font-style:italic;color:var(--ink)}
+.home-intro-mark span{color:var(--gold)}
+.home-intro>p strong{color:var(--green-dark)}
+.home-section-head h2{color:var(--ink)}
+.home-section-head>div>p:last-child{color:#656d67}
+.home-outline-link{border-color:var(--gold);transition:background .24s ease,color .24s ease,transform .24s ease}
+.home-outline-link:hover{background:var(--gold);color:#fff;transform:translateY(-2px)}
+.property-card{background:#fff;border-color:#e7e4da;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.property-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px #17231d14;border-color:#d7d0b8}
+.home-listings .property-image{height:245px}
+.property-image img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.property-image:hover img{transform:scale(1.035)}
+.status-pill{background:#fbfaf5ef;color:var(--ink);border:1px solid #e4dfd3}
+.status-pill.few{background:#f3e8c9;color:#72571b}.status-pill.sold{background:#252d29;color:#fff;border-color:#252d29}
+.property-title{color:var(--ink)}
+.property-price strong{font:24px/1 var(--serif);letter-spacing:-.02em}
+.property-price del{color:#89908b;text-decoration-color:var(--gold)}
+.home-estates-section{background:var(--ink)}
+.home-estate-card{border-color:#64706a;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.home-estate-card:hover{transform:translateY(-4px);border-color:var(--gold-light);box-shadow:0 16px 36px #0002}
+.home-estate-photo{overflow:hidden}
+.home-estate-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101c1960,transparent 55%);pointer-events:none}
+.home-estate-info h3{font-family:var(--serif);font-weight:400}
+.home-approach-image{background-image:linear-gradient(0deg,#0008,transparent 40%),url('/properties/vista-grand-court-450sqm.jpg')}
+.home-approach-image::after{border-color:#ffffff80}
+.home-final-cta{background:#e9e5da}
+.home-final-inner .button{background:var(--gold);color:#fff}
+.home-final-inner .button:hover{background:var(--green-dark);color:#fff}
+.site-footer{background:#18221e}
+.footer-column h3{color:var(--gold-light)}
+.footer-column a:last-child,.footer-social{color:var(--gold-light)}
+.whatsapp-float{background:#18221e;color:#fff;border:1px solid #a58a3a;transition:transform .24s ease,box-shadow .24s ease}
+.whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 10px 28px #0004}
+.page-hero{background:#efeee8}
+.page-hero h1{letter-spacing:-.045em}
+.section-kicker{color:var(--green-dark)}
+.detail-hero{padding-top:34px}
+.detail-head h1{font-size:clamp(36px,4.4vw,56px)}
+.detail-head .status-pill{position:static;display:inline-block;margin-top:11px}
+.detail-price strong{font:34px/1 var(--serif);letter-spacing:-.02em}
+.detail-price del{display:block;color:#818781;font-size:13px;margin-top:7px;text-decoration-color:var(--gold)}
+.gallery-main{height:clamp(360px,43vw,535px);background-position:center 56%;box-shadow:0 14px 40px #17231d10}
+.detail-layout{gap:clamp(32px,5vw,68px)}
+.facts-grid .fact{background:#fff;border-color:var(--line);padding:16px 17px}
+.contact-card{box-shadow:0 12px 35px #1d292508}
+.detail-layout .contact-card{position:sticky;top:104px}
+.contact-card h2{font-size:34px}
+.process-card,.contact-card,.empty-state,.filter-bar{border-color:var(--line)}
+.process-card{transition:transform .28s ease,box-shadow .28s ease}
+.process-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #17231d10}
+.filter-bar select,.filter-bar input,.enquiry-form input,.enquiry-form textarea{border-color:#deded5;background:#fbfaf7}
+.filter-bar select:focus,.filter-bar input:focus,.enquiry-form input:focus,.enquiry-form textarea:focus{border-color:var(--gold)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:900px){.home-hero-grid{grid-template-columns:.9fr 1.1fr;gap:26px;min-height:440px}.home-hero h1{font-size:clamp(45px,6vw,62px)}.home-hero-stats>div{padding:16px}.home-hero-stats>div strong{font-size:19px}}
+@media(max-width:680px){.home-hero{padding-top:12px}.home-hero-grid{grid-template-columns:1fr;gap:6px;min-height:0}.home-hero-copy{padding:28px 0 14px}.home-hero h1{font-size:clamp(48px,13vw,66px);margin:19px 0 14px}.home-hero-copy>p{font-size:13px;margin-bottom:0}.home-hero-actions{gap:17px;margin-top:20px}.home-hero-visual{aspect-ratio:1.22}.home-hero-number{top:12px;right:12px}.home-hero-caption{left:13px;bottom:13px;font-size:8px}.home-hero-stats{grid-template-columns:1fr 1fr;gap:0;margin-top:14px;padding:7px 12px}.home-hero-stats>div{padding:11px 9px;border:0;border-bottom:1px solid #ffffff36}.home-hero-stats>div:nth-child(2){border-left:1px solid #ffffff36}.home-hero-stats>div:nth-child(3){grid-column:1/3;border-bottom:0;padding-top:12px}.home-hero-stats>div strong{font-size:20px}.home-hero-stats>a{display:none}.home-intro{margin-top:25px}.home-estate-grid{grid-template-columns:1fr}.home-approach-image{background-position:center 45%}.detail-head h1{font-size:36px}.gallery-main{height:290px}.detail-layout{padding-top:30px}.detail-layout .contact-card{position:static}.contact-card{padding:20px}}
+@media(prefers-reduced-motion:reduce){.home-hero-copy,.home-hero-visual{animation:none}.home-hero-visual img{transition:none}.home-hero-visual:hover img,.property-card:hover,.home-estate-card:hover,.process-card:hover,.whatsapp-float:hover{transform:none}.property-card,.home-estate-card,.process-card,.whatsapp-float{transition:none}}
