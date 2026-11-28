@@ -69,7 +69,6 @@ export default async function Home() {
       <div className="wrap">
         <div className="home-section-head home-light-head">
           <div><p className="section-kicker">Explore our developments</p><h2>Three places to picture your future.</h2><p>Start with a location, then explore the home types and sizes available there.</p></div>
-          <span className="home-index">ABUJA · FCT</span>
         </div>
         <div className="home-estate-grid">{estates.map((estate, index) => <Link key={estate.name} href={estate.href} className="home-estate-card">
           <div className="home-estate-photo" style={{backgroundImage:`url('${estate.image}')`}}><span>0{index + 1}</span><div><Icon name="pin" size={14}/>{estate.address}</div></div>
