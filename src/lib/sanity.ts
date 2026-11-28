@@ -52,6 +52,7 @@ export async function getProperties(): Promise<Property[]> {
   if (!sanity) return demoProperties;
   try {
     const rows = await sanity.fetch<SanityListing[]>(`*[_type == "listing" && defined(slug.current)] | order(_createdAt desc) {title, slug, estate, district, address, price, previousPrice, size, propertyType, titleType, status, featured, description, "imageUrl": images[0].asset->url, "imageUrls": images[].asset->url, amenities, paymentPlan, seoTitle, seoDescription}`, {}, { next: { revalidate: 60, tags: ["properties"] } });
+    if (!rows.length) return demoProperties;
     return rows.map(row => ({ slug: row.slug?.current || "", title: row.title, estate: row.estate, district: row.district, address: row.address, price: row.price, previousPrice: row.previousPrice, size: row.size, propertyType: row.propertyType, titleType: row.titleType || "Title details to be confirmed", status: (row.status === "few" || row.status === "sold" ? row.status : "available") as Property["status"], featured: Boolean(row.featured), description: row.description || "", image: optimizedImage(row.imageUrl,1600) || demoProperties[0].image, images: (row.imageUrls || []).map(url=>optimizedImage(url,1400)||url), amenities: row.amenities || [], paymentPlan: row.paymentPlan || "Contact Dejohomes for current payment options.", seoTitle: row.seoTitle, seoDescription: row.seoDescription }));
   } catch (error) { console.error("Sanity listings could not be loaded", error); return demoProperties; }
 }
