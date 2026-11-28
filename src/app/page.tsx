@@ -16,11 +16,12 @@ export default async function Home() {
       address: first.address || first.district,
       image: first.image,
       count: listings.length,
-      startingPrice: Math.min(...listings.map(property => property.price)),
+      startingPrice: Math.min(...listings.flatMap(property => property.price == null ? [] : [property.price])),
       href: `/properties/${first.slug}`,
     };
   });
-  const startingPrice = inventory.length ? Math.min(...inventory.map(property => property.price)) : 0;
+  const inventoryPrices = inventory.flatMap(property => property.price == null ? [] : [property.price]);
+  const startingPrice = inventoryPrices.length ? Math.min(...inventoryPrices) : 0;
 
   return <>
     <section className="home-hero">

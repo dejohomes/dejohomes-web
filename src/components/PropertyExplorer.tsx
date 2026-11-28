@@ -12,20 +12,20 @@ export function PropertyExplorer({ properties }: { properties: Property[] }) {
   const [propertyType, setPropertyType] = useState("Any type");
   const [status, setStatus] = useState("all");
   const [sort, setSort] = useState("newest");
-  const prices = [...new Set(properties.map(property => property.price))].sort((a,b) => a-b);
+  const prices = [...new Set(properties.flatMap(property => property.price == null ? [] : [property.price]))].sort((a,b) => a-b);
   const sizes = [...new Set(properties.map(property => property.size))].sort((a,b) => a-b);
   const types = [...new Set(properties.map(property => property.propertyType).filter((type): type is string => Boolean(type)))];
 
   const results = useMemo(() => {
     const filtered = properties.filter(property =>
       (district === "All areas" || property.district === district) &&
-      (!minPrice || property.price >= Number(minPrice)) &&
-      (!maxPrice || property.price <= Number(maxPrice)) &&
+      (!minPrice || property.price == null || property.price >= Number(minPrice)) &&
+      (!maxPrice || property.price == null || property.price <= Number(maxPrice)) &&
       (!minSize || property.size >= Number(minSize)) &&
       (propertyType === "Any type" || property.propertyType === propertyType) &&
       (status === "all" || property.status === status)
     );
-    return filtered.sort((a,b) => sort === "price-low" ? a.price-b.price : sort === "price-high" ? b.price-a.price : 0);
+    return filtered.sort((a,b) => sort === "price-low" ? (a.price ?? Infinity)-(b.price ?? Infinity) : sort === "price-high" ? (b.price ?? -Infinity)-(a.price ?? -Infinity) : 0);
   }, [properties,district,minPrice,maxPrice,minSize,propertyType,status,sort]);
 
   return <>

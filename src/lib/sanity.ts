@@ -7,7 +7,7 @@ const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 export const hasSanityConfig = Boolean(projectId && projectId !== "your-sanity-project-id" && projectId !== "replace-me");
 export const sanity = hasSanityConfig ? createClient({ projectId: projectId!, dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production", apiVersion: "2025-01-01", useCdn: !process.env.SANITY_API_READ_TOKEN, token: process.env.SANITY_API_READ_TOKEN }) : null;
 
-type SanityListing = { title: string; slug?: { current?: string }; estate: string; district: string; address?: string; price: number; previousPrice?: number; size: number; propertyType?: string; titleType: string; status: string; featured?: boolean; description: string; imageUrl?: string; imageUrls?: string[]; amenities?: string[]; paymentPlan?: string; seoTitle?: string; seoDescription?: string };
+type SanityListing = { title: string; slug?: { current?: string }; estate: string; district: string; address?: string; price?: number; previousPrice?: number; size: number; propertyType?: string; titleType: string; status: string; featured?: boolean; description: string; imageUrl?: string; imageUrls?: string[]; amenities?: string[]; paymentPlan?: string; seoTitle?: string; seoDescription?: string };
 function optimizedImage(url: string | undefined, width = 1400) { if (!url || !url.includes("cdn.sanity.io")) return url; return `${url}?auto=format&fit=max&w=${width}&q=82`; }
 export async function getSiteSettings(): Promise<SiteSettings> {
   if (!sanity) return defaultSettings;
@@ -56,10 +56,10 @@ export async function getProperties(): Promise<Property[]> {
     return rows.map(row => {
       const slug = row.slug?.current || "";
       const description = row.description || "";
-      const cleanedDescription = slug === "dejo-peninsula-350sqm"
-        ? description.replace(/\s*Flyer price: ₦13,650,000\.?/g, "")
+      const listingDescription = slug === "dejo-peninsula-350sqm"
+        ? description.replace(/\s*Flyer price:[^.]*\.?/gi, "")
         : description;
-      return { slug, title: row.title, estate: row.estate, district: row.district, address: row.address, price: row.price, previousPrice: row.previousPrice, size: row.size, propertyType: row.propertyType, titleType: row.titleType || "Title details to be confirmed", status: (row.status === "few" || row.status === "sold" ? row.status : "available") as Property["status"], featured: Boolean(row.featured), description: cleanedDescription, image: optimizedImage(row.imageUrl,1600) || demoProperties[0].image, images: (row.imageUrls || []).map(url=>optimizedImage(url,1400)||url), amenities: row.amenities || [], paymentPlan: row.paymentPlan || "Contact Dejohomes for current payment options.", seoTitle: row.seoTitle, seoDescription: row.seoDescription };
+      return { slug, title: row.title, estate: row.estate, district: row.district, address: row.address, ...(slug === "dejo-peninsula-350sqm" ? {} : { price: row.price }), previousPrice: row.previousPrice, size: row.size, propertyType: row.propertyType, titleType: row.titleType || "Title details to be confirmed", status: (row.status === "few" || row.status === "sold" ? row.status : "available") as Property["status"], featured: Boolean(row.featured), description: listingDescription, image: optimizedImage(row.imageUrl,1600) || demoProperties[0].image, images: (row.imageUrls || []).map(url=>optimizedImage(url,1400)||url), amenities: row.amenities || [], paymentPlan: row.paymentPlan || "Contact Dejohomes for current payment options.", seoTitle: row.seoTitle, seoDescription: row.seoDescription };
     });
   } catch (error) { console.error("Sanity listings could not be loaded", error); return demoProperties; }
 }
