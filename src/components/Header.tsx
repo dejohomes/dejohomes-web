@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Icon } from "./Icon";
 import { defaultSettings } from "@/lib/siteSettings";
 import type { SiteSettings } from "@/lib/siteSettings";
-const links = [["Properties", "/properties"], ["Our story", "/about"], ["How it works", "/how-it-works"], ["Project gallery", "/gallery"], ["Journal", "/journal"], ["Contact", "/contact"]];
+const links = [["Home", "/"], ["Properties", "/properties"], ["Our story", "/about"], ["How it works", "/how-it-works"], ["Project gallery", "/gallery"], ["Journal", "/journal"], ["Contact", "/contact"]];
 export function Header({ settings = defaultSettings }: { settings?: SiteSettings }) {
   const [open, setOpen] = useState(false);
   return <header className="site-header"><div className="header-inner wrap">
