@@ -20,9 +20,6 @@ export default async function Home() {
       href: `/properties/${first.slug}`,
     };
   });
-  const inventoryPrices = inventory.flatMap(property => property.price == null ? [] : [property.price]);
-  const startingPrice = inventoryPrices.length ? Math.min(...inventoryPrices) : 0;
-
   return <>
     <section className="home-hero">
       <div className="wrap home-hero-grid">
@@ -40,12 +37,6 @@ export default async function Home() {
           <span className="home-hero-caption">Places to live. Room to grow.</span>
         </div>
       </div>
-      <div className="wrap"><div className="home-hero-stats">
-          <div><span>Curated opportunities</span><strong>{inventory.length.toString().padStart(2, "0")}</strong></div>
-          <div><span>Abuja locations</span><strong>{estates.length.toString().padStart(2, "0")}</strong></div>
-          <div><span>Property options from</span><strong>{startingPrice ? naira(startingPrice) : "Ask our team"}</strong></div>
-          <Link href="/properties" aria-label="Browse all Dejohomes properties"><Icon name="arrow" size={19}/></Link>
-        </div></div>
     </section>
 
     <section className="home-intro wrap">
