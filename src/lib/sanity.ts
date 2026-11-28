@@ -2,6 +2,7 @@ import { createClient } from "next-sanity";
 import { properties as demoProperties } from "./properties";
 import type { Property } from "./properties";
 import { SiteSettings, defaultSettings } from "./siteSettings";
+import { starterJournalPosts, type JournalPost } from "./journal";
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 export const hasSanityConfig = Boolean(projectId && projectId !== "your-sanity-project-id" && projectId !== "replace-me");
@@ -31,16 +32,15 @@ export async function getFAQs(): Promise<FAQ[]> {
   try { const rows=await sanity.fetch<FAQ[]>(`*[_type == "faq"] | order(order asc) {question,answer}`, {}, { next: { revalidate: 60, tags: ["faqs"] } }); return rows.length?rows:defaultFAQs; }
   catch (error) { console.error("Sanity FAQs could not be loaded", error); return defaultFAQs; }
 }
-export type JournalPost = { title: string; slug: string; excerpt: string; image: string; publishedAt?: string; body: Array<Record<string, unknown>> };
 export async function getPosts(): Promise<JournalPost[]> {
-  if (!sanity) return [];
-  try { const posts=await sanity.fetch<JournalPost[]>(`*[_type == "post" && defined(slug.current)] | order(publishedAt desc) {title, "slug": slug.current, excerpt, "image": coverImage.asset->url, publishedAt, body}`, {}, { next: { revalidate: 60, tags: ["journal"] } }); return posts.map(post=>({...post,image:optimizedImage(post.image,1200)||""})); }
-  catch (error) { console.error("Sanity posts could not be loaded", error); return []; }
+  if (!sanity) return starterJournalPosts;
+  try { const posts=await sanity.fetch<JournalPost[]>(`*[_type == "post" && defined(slug.current)] | order(publishedAt desc) {title, "slug": slug.current, excerpt, "image": coverImage.asset->url, publishedAt, body}`, {}, { next: { revalidate: 60, tags: ["journal"] } }); return posts.length ? posts.map(post=>({...post,image:optimizedImage(post.image,1200)||""})) : starterJournalPosts; }
+  catch (error) { console.error("Sanity posts could not be loaded", error); return starterJournalPosts; }
 }
 export async function getPost(slug: string): Promise<JournalPost | null> {
-  if (!sanity) return null;
-  try { const post=await sanity.fetch<JournalPost | null>(`*[_type == "post" && slug.current == $slug][0] {title, "slug": slug.current, excerpt, "image": coverImage.asset->url, publishedAt, body}`, { slug }, { next: { revalidate: 60, tags: ["journal"] } }); return post?{...post,image:optimizedImage(post.image,1600)||""}:null; }
-  catch (error) { console.error("Sanity post could not be loaded", error); return null; }
+  if (!sanity) return starterJournalPosts.find(post => post.slug === slug) || null;
+  try { const post=await sanity.fetch<JournalPost | null>(`*[_type == "post" && slug.current == $slug][0] {title, "slug": slug.current, excerpt, "image": coverImage.asset->url, publishedAt, body}`, { slug }, { next: { revalidate: 60, tags: ["journal"] } }); return post?{...post,image:optimizedImage(post.image,1600)||""}:starterJournalPosts.find(item => item.slug === slug) || null; }
+  catch (error) { console.error("Sanity post could not be loaded", error); return starterJournalPosts.find(post => post.slug === slug) || null; }
 }
 export type GalleryPhoto = { title: string; caption?: string; image?: string; date?: string };
 export async function getGallery(): Promise<GalleryPhoto[]> {
