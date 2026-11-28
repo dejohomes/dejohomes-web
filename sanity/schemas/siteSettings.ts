@@ -1,5 +1,5 @@
 import { defineField, defineType } from "sanity";
-export default defineType({ name: "siteSettings", title: "Site settings", type: "document", __experimental_actions: ["update", "publish"], fields: [
+export default defineType({ name: "siteSettings", title: "Site settings", type: "document", fields: [
   defineField({ name: "companyName", title: "Company name", type: "string", initialValue: "Dejohomes" }),
   defineField({ name: "heroTitle", title: "Homepage headline", type: "string" }),
   defineField({ name: "heroText", title: "Homepage introduction", type: "text", rows: 3 }),
